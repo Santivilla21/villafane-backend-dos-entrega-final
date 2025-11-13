@@ -32,7 +32,7 @@ class productFSManager {
         const {title, description, code, price, stock, category, thumbnails} = product;
 
         if (!title || !description || !code || !price || !stock || !category) {
-            throw new Error('Error al crear el producto');
+            throw new Error('Error al crear el producto m');
         }
 
         const products = await this.getAllProducts();
@@ -56,7 +56,7 @@ class productFSManager {
 
             return newProduct;
         } catch (error) {
-            throw new Error('Error al crear el producto');
+            throw new Error('Error al crear el producto s');
         }
     }
 
