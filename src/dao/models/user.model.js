@@ -25,12 +25,21 @@ const userSchema = new mongoose.Schema({
     },
     cart: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'carts'
+        ref: 'Cart' 
     },
     role: {
         type: String,
         default: 'user',
-        enum: ['user', 'admin']
+        enum: ['user', 'admin', 'premium']
+    },
+    resetPasswordToken: {
+        type: String
+    },
+    resetPasswordExpires: {
+        type: Date
+    },
+    lastConnection: {
+        type: Date
     }
 }, {
     timestamps: true

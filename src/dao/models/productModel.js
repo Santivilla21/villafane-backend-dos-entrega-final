@@ -1,8 +1,6 @@
 import mongoose from "mongoose";
 import mongoosePaginate from "mongoose-paginate-v2";
 
-const productCollection = "products";
-
 const productSchema = mongoose.Schema({
     title: {
         type: String,
@@ -14,29 +12,38 @@ const productSchema = mongoose.Schema({
     },
     code: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     price: {
         type: Number,
-        required: true
+        required: true,
+        min: 0
     },
     stock: {
         type: Number,
-        required: true
+        required: true,
+        min: 0
     },
     category: {
         type: String,
         required: true
     },
     thumbnails: {
-        type: Array,
-        required: false,
+        type: [String],
         default: []
+    },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'  
+    },
+    status: {
+        type: Boolean,
+        default: true
     }
 });
 
 productSchema.plugin(mongoosePaginate);
 
-const productModel = mongoose.model(productCollection, productSchema);
 
-export default productModel;
+export default mongoose.model('Product', productSchema);

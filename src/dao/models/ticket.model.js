@@ -24,7 +24,7 @@ const ticketSchema = new mongoose.Schema({
     products: [{
         product: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: 'Product',
+            ref: 'Product',  
             required: true
         },
         quantity: {
@@ -50,7 +50,7 @@ const ticketSchema = new mongoose.Schema({
     failed_products: [{
         product: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: 'Product'
+            ref: 'Product'  
         },
         quantity: {
             type: Number
